@@ -1,2 +1,2 @@
-# VB-Playground
-A playground for learning VB
+# Geometric Calculator
+A geometric shape calculator.
