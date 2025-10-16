@@ -15,17 +15,26 @@ Module Program
         Return Math.PI * (radius * radius)
     End Function
     
-    Function SaveCalculation(calculation As Double) As Double
+    ' func gets called from shape case selection
+    Function SaveCalculation(currentShape As String,calculation As Double)
+        Select Case currentShape
+            Case "rectangle"
+                RectangleCalculations(RectangleCalculations.Length) = calculation
+            Case "triangle"
+                TriangleCalculations(TriangleCalculations.Length) = calculation
+            Case "circle"
+                CircleCalculations(CircleCalculations.Length) = calculation
+            End Select    
+    End Function
+    
+    Function LoadCalculations()
         
     End Function
     
     ' array contains data
-    Dim circleCalculations(99) As Double
-    Dim rectangleCalculations(99) As Double
-    Dim triangleCalculations(99) As Double
-    
-     
-    'test
+    Dim RectangleCalculations() As Double = Array.Empty(Of Double)
+    Dim TriangleCalculations() As Double = Array.Empty(Of Double)
+    Dim CircleCalculations() As Double = Array.Empty(Of Double)   
     
     Sub Main()
         ' variable for the whileloop
@@ -34,10 +43,9 @@ Module Program
         ' While loop
         Do While continueProgram
         ' outputs
-        Console.WriteLine("GEOMETRIC AREA CALCULATOR V0.0.2")
+        Console.WriteLine("GEOMETRIC AREA CALCULATOR V0.0.3")
         Console.WriteLine("--------------------------------")
         Console.WriteLine("Pick a shape: 1. Rectangle,  2. Triangle or 3. Circle")
-        
         ' inputs
         Dim userChoice As String = Console.ReadLine().ToLower()
         
@@ -48,10 +56,11 @@ Module Program
             Dim caseWidth As Double = Console.ReadLine()
             Console.WriteLine($"You've entered {caseWidth}" & vbCrLf & "Enter height: ")
             Dim caseHeight As Double = Console.ReadLine()
-             Dim rectangleSum As Double = RectangleArea(caseWidth, caseHeight) 
+            Dim rectangleSum As Double = RectangleArea(caseWidth, caseHeight)
             Console.WriteLine($"You've entered {caseWidth} and {caseHeight}" & vbCrLf & $"The area of your rectangle is {rectangleSum}") ' subject to change
-             Console.WriteLine("--------------------------------" & 
-                               vbCrLf & "Would you like to save this calculation?")
+            Console.WriteLine("--------------------------------" & vbCrLf & "Would you like to save this calculation?")
+            Dim userStore As String = Console.ReadLine().ToLower()
+            If userStore = "y" Or userStore = "yes" Then SaveCalculation(userChoice, rectangleSum) 
              
              
          Case "triangle", "2"
@@ -61,17 +70,23 @@ Module Program
              Dim caseHeight As Double = Console.ReadLine()
              Dim triangleSum As Double = TriangleArea(caseBase, caseHeight)
              Console.WriteLine($"You've entered {caseBase} and {caseHeight}" & vbCrLf & $"The area of your triangle is {triangleSum}")
+             Console.WriteLine("--------------------------------" & vbCrLf & "Would you like to save this calculation?")
+             Dim userStore As String = Console.ReadLine().ToLower()
+             If userStore = "y" Or userStore = "yes" Then SaveCalculation(userChoice, triangleSum) 
              
          Case "Circle", "3"
              Console.WriteLine("You've Selected Circle" & vbCrLf & "Enter radius:")
              Dim caseRadius As Double = Console.ReadLine()
              Dim circleSum As Double = Math.Round(CircleArea(caseRadius), 2)
              Console.WriteLine($"You've enetered {caseRadius}" & vbCrLf & $"The area of your circle is {circleSum}")
+             Dim userStore As String = Console.ReadLine().ToLower()
+             If userStore = "y" Or userStore = "yes" Then SaveCalculation(userChoice, circleSum) 
              
         Case Else
-            Console.Write("Invalid input, e.g '1' or 'Rectangle'")
+            Console.WriteLine("Invalid input, e.g '1' or 'Rectangle'")
         End Select
-        
+            
+        ' case for menu #2    
         Console.WriteLine("Would you like to calculate again?")
         Dim userInput As String = Console.ReadLine().ToLower()    
             If userInput = "n" or userInput = "no" Then
