@@ -1,0 +1,14 @@
+/Users/hamzerra/RiderProjects/GeometricCalculator/bin/Debug/net9.0/GeometricCalculator
+/Users/hamzerra/RiderProjects/GeometricCalculator/bin/Debug/net9.0/GeometricCalculator.deps.json
+/Users/hamzerra/RiderProjects/GeometricCalculator/bin/Debug/net9.0/GeometricCalculator.runtimeconfig.json
+/Users/hamzerra/RiderProjects/GeometricCalculator/bin/Debug/net9.0/GeometricCalculator.dll
+/Users/hamzerra/RiderProjects/GeometricCalculator/bin/Debug/net9.0/GeometricCalculator.pdb
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/GeometricCalculator.GeneratedMSBuildEditorConfig.editorconfig
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/GeometricCalculator.AssemblyInfoInputs.cache
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/GeometricCalculator.AssemblyInfo.vb
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/GeometricCalculator.vbproj.CoreCompileInputs.cache
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/GeometricCalculator.dll
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/refint/GeometricCalculator.dll
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/GeometricCalculator.pdb
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/GeometricCalculator.genruntimeconfig.cache
+/Users/hamzerra/RiderProjects/GeometricCalculator/obj/Debug/net9.0/ref/GeometricCalculator.dll
