@@ -25,6 +25,8 @@ Module Program
     Dim triangleCalculations(99) As Double
     
      
+    'test
+    
     Sub Main()
         ' variable for the whileloop
         Dim continueProgram As Boolean = True
