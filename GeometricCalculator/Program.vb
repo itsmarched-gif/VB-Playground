@@ -1,7 +1,7 @@
 Imports System
 
 Module Program
-    ' Math functions 
+    ' Math functions poop 
     Function RectangleArea(width As Double, height As Double) As Double
         Return width * height
     End Function
