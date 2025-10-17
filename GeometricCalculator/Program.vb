@@ -1,7 +1,6 @@
 Imports System
 
 Module Program
-    
     ' Math functions 
     Function RectangleArea(width As Double, height As Double) As Double
         Return width * height
@@ -15,26 +14,78 @@ Module Program
         Return Math.PI * (radius * radius)
     End Function
     
-    ' func gets called from shape case selection
-    Function SaveCalculation(currentShape As String,calculation As Double)
+    ' array contains data
+    Dim RectangleCalculations(99) As Double
+    Dim TriangleCalculations(99) As Double 
+    Dim CircleCalculations(99) As Double  
+    
+    ' index variables for arrays
+    Dim rectIndex As Integer = 0
+    Dim triIndex As Integer = 0
+    Dim circIndex As Integer = 0
+    
+    ' this procedure is for saving 
+    Sub Main2(currentShape As String, calculation As Double)
         Select Case currentShape
             Case "rectangle"
-                RectangleCalculations(RectangleCalculations.Length) = calculation
+                If rectIndex < RectangleCalculations.Length Then
+                    RectangleCalculations(rectIndex) = calculation
+                    rectIndex += 1
+                Else    
+                    Console.WriteLine("Rectangle save is full")
+                End If
             Case "triangle"
-                TriangleCalculations(TriangleCalculations.Length) = calculation
+                If triIndex < TriangleCalculations.Length Then
+                    TriangleCalculations(triIndex) = calculation
+                    triIndex += 1
+                Else    
+                    Console.WriteLine("Triangle save is full")
+                End If
             Case "circle"
-                CircleCalculations(CircleCalculations.Length) = calculation
-            End Select    
-    End Function
+                If circIndex < CircleCalculations.Length Then
+                    CircleCalculations(circIndex) = calculation
+                    circIndex += 1
+                Else
+                    Console.WriteLine("Circle save is full")
+                End If
+        End Select
+    End Sub
     
-    Function LoadCalculations()
+    ' this procedure is for loading (also outputs in a table)
+    Sub Main3()
+        Console.WriteLine("====================================")
+        Console.WriteLine("  SAVED CALCULATIONS (TABLE FORMAT)")
+        Console.WriteLine("====================================")
+        Console.WriteLine("No | Shape      | Result")
+        Console.WriteLine("------------------------------")
         
-    End Function
-    
-    ' array contains data
-    Dim RectangleCalculations() As Double = Array.Empty(Of Double)
-    Dim TriangleCalculations() As Double = Array.Empty(Of Double)
-    Dim CircleCalculations() As Double = Array.Empty(Of Double)   
+        ' counter variable for table output
+        Dim counter As Integer = 1
+
+        ' Rectangle results
+        For i As Integer = 0 To rectIndex - 1
+            Console.WriteLine($"{counter,2} | Rectangle  | {RectangleCalculations(i)}")
+            counter += 1
+        Next
+
+        ' Triangle results
+        For i As Integer = 0 To triIndex - 1
+            Console.WriteLine($"{counter,2} | Triangle   | {TriangleCalculations(i)}")
+            counter += 1
+        Next
+
+        ' Circle results
+        For i As Integer = 0 To circIndex - 1
+            Console.WriteLine($"{counter,2} | Circle     | {CircleCalculations(i)}")
+            counter += 1
+        Next
+
+        If counter = 1 Then
+            Console.WriteLine("No saved calculations yet.")
+        End If
+
+        Console.WriteLine("====================================")
+    End Sub
     
     Sub Main()
         ' variable for the whileloop
@@ -45,7 +96,11 @@ Module Program
         ' outputs
         Console.WriteLine("GEOMETRIC AREA CALCULATOR V0.0.3")
         Console.WriteLine("--------------------------------")
-        Console.WriteLine("Pick a shape: 1. Rectangle,  2. Triangle or 3. Circle")
+        Console.WriteLine("Pick a shape:" & 
+                          vbCrLf & "1. Rectangle" & 
+                          vbCrLf & "2. Triangle" & 
+                          vbCrLf & "3. Circle" & 
+                          vbCrLf & "4. Load Saved Calculations")
         ' inputs
         Dim userChoice As String = Console.ReadLine().ToLower()
         
@@ -60,7 +115,7 @@ Module Program
             Console.WriteLine($"You've entered {caseWidth} and {caseHeight}" & vbCrLf & $"The area of your rectangle is {rectangleSum}") ' subject to change
             Console.WriteLine("--------------------------------" & vbCrLf & "Would you like to save this calculation?")
             Dim userStore As String = Console.ReadLine().ToLower()
-            If userStore = "y" Or userStore = "yes" Then SaveCalculation(userChoice, rectangleSum) 
+            If userStore = "y" Or userStore = "yes" Then Main2("rectangle", rectangleSum) 
              
              
          Case "triangle", "2"
@@ -72,7 +127,7 @@ Module Program
              Console.WriteLine($"You've entered {caseBase} and {caseHeight}" & vbCrLf & $"The area of your triangle is {triangleSum}")
              Console.WriteLine("--------------------------------" & vbCrLf & "Would you like to save this calculation?")
              Dim userStore As String = Console.ReadLine().ToLower()
-             If userStore = "y" Or userStore = "yes" Then SaveCalculation(userChoice, triangleSum) 
+             If userStore = "y" Or userStore = "yes" Then Main2("triangle", triangleSum) 
              
          Case "Circle", "3"
              Console.WriteLine("You've Selected Circle" & vbCrLf & "Enter radius:")
@@ -80,7 +135,12 @@ Module Program
              Dim circleSum As Double = Math.Round(CircleArea(caseRadius), 2)
              Console.WriteLine($"You've enetered {caseRadius}" & vbCrLf & $"The area of your circle is {circleSum}")
              Dim userStore As String = Console.ReadLine().ToLower()
-             If userStore = "y" Or userStore = "yes" Then SaveCalculation(userChoice, circleSum) 
+             If userStore = "y" Or userStore = "yes" Then Main2("circle", circleSum) 
+             
+         ' this calls procedure Main2    
+         Case "Load", "4"
+             Console.WriteLine("Loading...")
+             Main3()
              
         Case Else
             Console.WriteLine("Invalid input, e.g '1' or 'Rectangle'")
