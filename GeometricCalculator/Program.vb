@@ -14,10 +14,18 @@ Module Program
         Return Math.PI * (radius * radius)
     End Function
     
+    Function FactorialRecursion(userFact As Double) As Double
+        If userFact <= 1 Then
+            Return 1
+        End If
+        
+        Return userFact * FactorialRecursion(userFact - 1)
+    End Function
+    
     ' array contains data, user's calculations
     Dim RectangleCalculations(99) As Double
     Dim TriangleCalculations(99) As Double 
-    Dim CircleCalculations(99) As Double  
+    Dim CircleCalculations(99) As Double 
     
     ' index variables for our arrays above
     Dim rectIndex As Integer = 0
@@ -51,7 +59,7 @@ Module Program
         End Select
     End Sub
     
-    ' this procedure is for loading (also outputs in a table)
+    'This procedure is for loading (also outputs in a table)
     Sub loadCalculation()
         Console.WriteLine("====================================")
         Console.WriteLine("  SAVED CALCULATIONS (TABLE FORMAT)")
@@ -95,13 +103,14 @@ Module Program
         Do While continueProgram
         ' outputs
         Console.WriteLine("====================================")    
-        Console.WriteLine("GEOMETRIC AREA CALCULATOR V0.0.5")
+        Console.WriteLine("GEOMETRIC AREA CALCULATOR V0.0.6")
         Console.WriteLine("====================================")
-        Console.WriteLine("Pick a shape:" & 
+        Console.WriteLine("Select an Option:" & 
                           vbCrLf & "1. Rectangle" & 
                           vbCrLf & "2. Triangle" & 
                           vbCrLf & "3. Circle" & 
-                          vbCrLf & "4. Load Saved Calculations" & 
+                          vbCrLf & "4. Load Saved Calculations" &
+                          vbCrLf & "5. Factorial Recursive" &
                           vbCrLf & "====================================")
         ' inputs
         Dim userChoice As String = Console.ReadLine().ToLower()
@@ -160,10 +169,24 @@ Module Program
              Dim userStore As String = Console.ReadLine().ToLower()
              If userStore = "y" OrElse userStore = "yes" Then saveCalculation("circle", circleSum) 
              
-         ' this calls procedure loadCalculation    
+         'This calls procedure loadCalculation    
          Case "load", "4"
              Console.WriteLine("Loading...")
              loadCalculation()
+         
+         Case "factorial", "5", "fact"
+             Console.WriteLine("You've selected 'Factorial'" & 
+                               vbCrLf & "Which number would you like the factorial for?:")
+             Dim userInput2 As String = Console.ReadLine()
+             Dim userFact As Double
+             
+             If Double.TryParse(userInput2, userFact) Then
+                 Console.WriteLine("====================================" & 
+                                   vbCrLf & $"The factorial of {userFact} is: " & FactorialRecursion(userFact)) 
+                 Else
+                     Console.WriteLine("Invalid input. Please enter a valid number.")
+             End If
+             
         Case Else
             Console.WriteLine("Invalid input, e.g '1' or 'Rectangle'")
         End Select
